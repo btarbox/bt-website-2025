@@ -160,7 +160,7 @@
 
   /* Remote control: a glowing highlight you move with the arrow buttons */
   body.remote .book:hover { transform: none; filter: none; }
-  body.remote .book.selected {
+  body.remote .book.selected, body.slideshow .book.selected {
     transform: translateY(-16px);
     filter: brightness(1.35);
     z-index: 3;
@@ -269,6 +269,15 @@
     transition: transform 0.35s ease;
   }
   #overlay.open #card { transform: none; }
+  #card { position: relative; }
+  /* Slideshow: a thin gold bar along the bottom of the card counts down */
+  #timebar {
+    position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, #a07a35, #ffd88a);
+    box-shadow: 0 0 8px rgba(255, 200, 100, 0.6);
+    display: none;
+  }
+  body.slideshow #timebar { display: block; }
   #cover-wrap {
     flex: 0 0 auto; width: var(--cover-w, 300px); height: var(--cover-h, 450px);
     margin-right: 34px;
@@ -342,11 +351,12 @@
 </div>
 <div id="candlelight"></div>
 <div id="vignette"></div>
-<div id="hint">&larr; drag to browse &rarr; &nbsp;&middot;&nbsp; tap a book &nbsp;&middot;&nbsp; arrow keys work too</div>
+<div id="hint">&larr; drag to browse &rarr; &nbsp;&middot;&nbsp; tap a book &nbsp;&middot;&nbsp; S for a slideshow</div>
 
 <div id="overlay" aria-hidden="true">
   <button id="close" aria-label="Close">&times;</button>
   <div id="card" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <div id="timebar"></div>
     <div id="cover-wrap"></div>
     <div id="info">
       <h2 id="book-title"></h2>
@@ -698,13 +708,14 @@
   const wrap = document.getElementById('cover-wrap');
   let openToken = 0, lastFocus = null;
 
-  async function openBook(i) {
+  async function openBook(i, fromSlideshow) {
     const book = books[i], l = looks[i];
     const token = ++openToken;
     lastFocus = document.activeElement;
     // A TV remote's Back button usually means "go back a page". Give it a page
     // to go back from, so Back closes the book instead of leaving the shelf.
-    if (!(history.state && history.state.shelfBook)) {
+    // (The slideshow opens and closes books itself, so it skips this.)
+    if (!fromSlideshow && !(history.state && history.state.shelfBook)) {
       try { history.pushState({ shelfBook: true }, ''); } catch (e) { /* some file:// setups refuse */ }
     }
 
@@ -816,7 +827,7 @@
 
   const hint = document.getElementById('hint');
   const HINT_POINTER = hint.innerHTML;
-  const HINT_REMOTE = 'arrows to browse &nbsp;&middot;&nbsp; OK to open &nbsp;&middot;&nbsp; back to close';
+  const HINT_REMOTE = 'arrows to browse &nbsp;&middot;&nbsp; OK to open &nbsp;&middot;&nbsp; back to close &nbsp;&middot;&nbsp; play for a slideshow';
   let hintTimer;
   function showHint(html) {
     hint.innerHTML = html;
@@ -899,7 +910,8 @@
     if (k === 'PageUp' || k === 'ChannelUp' || k === 'MediaRewind' || c === 33 || c === 427 || c === 412) return 'pageup';
     if (k === 'Home' || c === 36) return 'home';
     if (k === 'End' || c === 35) return 'end';
-    if (k === 'f' || k === 'F' || k === 'MediaPlayPause' || c === 179) return 'full';
+    if (k === 'f' || k === 'F') return 'full';
+    if (k === 's' || k === 'S' || k === 'MediaPlayPause' || k === 'MediaPlay' || c === 179 || c === 415 || c === 10252) return 'play';
     return null;
   }
 
@@ -912,6 +924,15 @@
       const fs = document.documentElement.requestFullscreen;
       if (fs) { try { const p = fs.call(document.documentElement); if (p && p.catch) p.catch(() => {}); } catch (err) { /* not allowed */ } }
     }
+    noteInput();
+    if (key === 'play') {
+      e.preventDefault();
+      if (showing) stopShow(); else startShow();
+      return;
+    }
+    // Any other button stops the slideshow. The book on screen stays open,
+    // so whoever pressed it can read about it; the button then works as usual.
+    if (showing) stopShow();
     const open = overlay.classList.contains('open');
 
     if (open) {
@@ -960,6 +981,105 @@
     }
   });
 
+  // ── Slideshow ──
+  // Pulls a random book off the shelf: glides to it, highlights the spine,
+  // opens the cover for a while, then picks another. Every book gets a turn
+  // before any repeats.
+  //   ?slideshow       start as soon as the page loads (10 seconds a book)
+  //   ?slideshow=20    ...with 20 seconds a book
+  //   ?idle=5          start by itself after 5 minutes with no buttons pressed
+  const showParam = params.get('slideshow');
+  const SHOW_SECS = Math.max(4, parseFloat(showParam) || 10);
+  const IDLE_MIN = parseFloat(params.get('idle')) || 0;
+  const GLIDE_MS = 1600;   // time to travel to the next book before it opens
+  let showing = false, showTimer = null, bag = [], lastInput = Date.now(), wakeLock = null;
+
+  function shuffled() {
+    const a = books.map((b, i) => i);
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function nextBook() {
+    if (!bag.length) {
+      const last = showing && selRow >= 0 ? +current().dataset.i : -1;
+      bag = shuffled();
+      if (bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop()); // no back-to-back repeat
+    }
+    return bag.pop();
+  }
+  function preload(i) {
+    if (i == null || !books[i] || !books[i].cover) return;
+    const img = new Image(); img.src = books[i].cover;
+  }
+  function runTimebar(secs) {
+    const bar = document.getElementById('timebar');
+    bar.style.transition = 'none'; bar.style.width = '0';
+    void bar.offsetWidth; // restart the transition
+    bar.style.transition = 'width ' + secs + 's linear'; bar.style.width = '100%';
+  }
+  function showStep() {
+    if (!showing) return;
+    const i = nextBook();
+    const el = order.find(e => +e.dataset.i === i);
+    if (overlay.classList.contains('open')) closeBook();
+    if (el) selectEl(el); // glide to the book and light it up
+    showTimer = setTimeout(() => {
+      if (!showing) return;
+      openBook(i, true);
+      runTimebar(SHOW_SECS);
+      preload(bag[bag.length - 1]);
+      showTimer = setTimeout(showStep, SHOW_SECS * 1000);
+    }, GLIDE_MS);
+  }
+  function startShow() {
+    if (showing) return;
+    showing = true;
+    document.body.classList.add('slideshow');
+    showHint('slideshow &nbsp;&middot;&nbsp; any button stops it');
+    // Ask the TV not to start its own screensaver (where supported).
+    try {
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').then(holdLock).catch(() => {});
+    } catch (e) { /* not supported */ }
+    if (overlay.classList.contains('open')) closeBook();
+    if (history.state && history.state.shelfBook) { try { history.replaceState(null, ''); } catch (e) { /* ignore */ } }
+    showStep();
+  }
+  function stopShow() {
+    if (!showing) return;
+    showing = false;
+    clearTimeout(showTimer);
+    document.body.classList.remove('slideshow');
+    const bar = document.getElementById('timebar');
+    bar.style.transition = 'none'; bar.style.width = '0';
+    if (wakeLock) { try { wakeLock.release(); } catch (e) { /* ignore */ } wakeLock = null; }
+  }
+  function holdLock(l) {
+    wakeLock = l;
+    l.addEventListener('release', () => { if (wakeLock === l) wakeLock = null; });
+  }
+  function noteInput() { lastInput = Date.now(); }
+
+  // Touching the shelf, or moving a real mouse, stops it too.
+  window.addEventListener('pointerdown', () => { noteInput(); stopShow(); }, true);
+  window.addEventListener('pointermove', e => {
+    if (Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) > 3) { noteInput(); stopShow(); }
+  });
+  window.addEventListener('wheel', () => { noteInput(); stopShow(); }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    // Wake locks are dropped when the page is hidden; take it again on return.
+    if (!document.hidden && showing && navigator.wakeLock && !wakeLock) {
+      navigator.wakeLock.request('screen').then(holdLock).catch(() => {});
+    }
+  });
+  if (IDLE_MIN > 0) {
+    setInterval(() => {
+      if (!showing && Date.now() - lastInput > IDLE_MIN * 60000) startShow();
+    }, 5000);
+  }
+
   fitScreen();
   window.addEventListener('resize', fitScreen);
   document.addEventListener('fullscreenchange', () => setTimeout(fitScreen, 50));
@@ -967,6 +1087,8 @@
     window.visualViewport.addEventListener('resize', fitScreen);
     window.visualViewport.addEventListener('scroll', fitScreen);
   }
+
+  if (showParam !== null) setTimeout(startShow, 1500);
 
   // Let the candle's warmth follow the candle.
   const light = document.getElementById('candlelight');
