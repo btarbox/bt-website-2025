@@ -257,7 +257,7 @@
                     @click.prevent="active = 42"
                   >
                     <img src="/img/thumbs/42-34.jpg" alt="" />
-                    <div class="main" data-img-url="img/portfolio/OriginalMusic/originalmusic-logo.png"></div>
+                    <div class="main" data-img-url="img/oss.png"></div>
                   </a>
                 </div>
                 <div class="mobile_title">
@@ -1002,6 +1002,7 @@
           <div class="textbox">
             <p>
               I've create a number of open source projects, listed below
+              <br/><br/><a href="https://github.com/btarbox/retrogames"> Retro Video Games </a>
             </p>
               </div>
             <!-- </li> -->
