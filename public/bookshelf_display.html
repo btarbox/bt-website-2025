@@ -59,7 +59,7 @@
   #bookcase {
     position: relative;
     display: inline-block;
-    margin: 56px 80px 24px;
+    margin: var(--case-top, 56px) 80px 24px;
     padding: 14px var(--side-w) 0;
     min-width: var(--case-min-w, calc(100vw - 160px));
     background:
@@ -374,7 +374,18 @@
   'use strict';
 
   const data = window.BOOKSHELF;
-  const ROWS = 4;
+
+  // Optional settings in the address, e.g. briantarbox.com/?rows=3&top=90
+  //   rows  how many shelves (2 to 6). Default: picked from the screen height.
+  //   top   pixels to keep clear at the top, for a browser toolbar that covers
+  //         the page. Default: 0, or room for the toolbar on Fire TV.
+  const params = new URLSearchParams(location.search);
+  const ua = navigator.userAgent;
+  // Fire TV models identify as AFT...; Fire tablets (KF...) also run Silk.
+  const FIRE_TV = /Silk\//.test(ua) && (/AFT/.test(ua) || !('ontouchstart' in window));
+  let rowCount = 0;
+  let grid = [], order = [];   // book elements by shelf, and in reading order
+  let selRow = -1, selCol = -1; // the highlighted book, for remote controls
 
   if (!data || !Array.isArray(data.books) || data.books.length === 0) {
     document.getElementById('empty').style.display = 'flex';
@@ -391,12 +402,26 @@
   function fitScreen() {
     const vv = window.visualViewport;
     const W = vv ? vv.width : window.innerWidth;
-    const H = vv ? vv.height : window.innerHeight;
+    const fullH = vv ? vv.height : window.innerHeight;
+    // Silk's toolbar sits on top of the page instead of pushing it down, and
+    // the page can't measure it. Keep that strip clear unless we're full screen.
+    let reserve = 0;
+    if (params.has('top')) reserve = Math.max(0, parseInt(params.get('top'), 10) || 0);
+    else if (FIRE_TV && !document.fullscreenElement) reserve = Math.round(fullH * 0.18);
+    const H = fullH - reserve;
     const css = document.documentElement.style;
+
+    // Fewer, taller shelves on short screens, so titles have room on the spines.
+    let n = parseInt(params.get('rows'), 10);
+    if (!(n >= 2 && n <= 6)) n = Math.max(2, Math.min(4, Math.round((H - 110) / 150)));
+    const short = H < 620;
+    const topM = short ? 44 : 56, boardH = short ? 14 : 18;
+    css.setProperty('--case-top', topM + 'px');
+    css.setProperty('--board-h', boardH + 'px');
     // Space above, between and below the rows: top margin, case padding,
-    // four boards, bottom margin, and a little slack.
-    const around = 56 + 14 + 4 * 18 + 24 + 8;
-    css.setProperty('--row-h', Math.max(40, Math.floor((H - around) / 4)) + 'px');
+    // the boards, bottom margin, and a little slack.
+    const around = topM + 14 + n * boardH + 24 + 8;
+    css.setProperty('--row-h', Math.max(40, Math.floor((H - around) / n)) + 'px');
     css.setProperty('--case-min-w', Math.max(0, W - 160) + 'px');
 
     const narrow = W < 700;
@@ -418,7 +443,7 @@
 
     // Pin the shelf, the lighting, the cover view and the hint to the part of
     // the page you can actually see.
-    const left = vv ? vv.offsetLeft : 0, top = vv ? vv.offsetTop : 0;
+    const left = vv ? vv.offsetLeft : 0, top = (vv ? vv.offsetTop : 0) + reserve;
     ['room', 'candlelight', 'vignette', 'overlay'].forEach(id => {
       const el = document.getElementById(id);
       el.style.left = left + 'px'; el.style.top = top + 'px';
@@ -428,12 +453,8 @@
     const hintEl = document.getElementById('hint');
     hintEl.style.top = (top + H - 28) + 'px'; hintEl.style.bottom = 'auto';
     hintEl.style.left = (left + W / 2) + 'px';
-  }
-  fitScreen();
-  window.addEventListener('resize', fitScreen);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fitScreen);
-    window.visualViewport.addEventListener('scroll', fitScreen);
+
+    if (n !== rowCount) buildShelves(n);
   }
 
   // ── Deterministic "randomness" so a book always looks the same ──
@@ -475,14 +496,18 @@
   // ── Build the shelves ──
   const looks = books.map(look);
   const total = looks.reduce((s, l) => s + l.width + 1, 0);
-  const target = total / ROWS;
-  const rows = Array.from({ length: ROWS }, () => []);
-  let r = 0, acc = 0;
-  books.forEach((b, i) => {
-    if (r < ROWS - 1 && acc >= target * (r + 1)) r++;
-    rows[r].push(i);
-    acc += looks[i].width + 1;
-  });
+
+  function splitRows(n) { // books in order, cut into n rows of about equal length
+    const target = total / n;
+    const rows = Array.from({ length: n }, () => []);
+    let r = 0, acc = 0;
+    books.forEach((b, i) => {
+      if (r < n - 1 && acc >= target * (r + 1)) r++;
+      rows[r].push(i);
+      acc += looks[i].width + 1;
+    });
+    return rows;
+  }
 
   const shelves = document.getElementById('shelves');
   const plaque = document.getElementById('plaque');
@@ -503,7 +528,12 @@
     return el;
   }
 
-  rows.forEach((idxs, rowNum) => {
+  function buildShelves(n) {
+   const keep = selRow >= 0 && grid[selRow] ? grid[selRow][selCol].dataset.i : null;
+   rowCount = n;
+   while (shelves.firstChild) shelves.removeChild(shelves.firstChild);
+   const last = n - 1;
+   splitRows(n).forEach((idxs, rowNum) => {
     const shelf = document.createElement('div');
     shelf.className = 'shelf';
     const row = document.createElement('div');
@@ -515,14 +545,28 @@
     idxs.forEach(i => row.appendChild(spine(books[i], looks[i], i)));
 
     if (rowNum === 0) row.appendChild(decor('candle'));
-    if (rowNum === 2) row.appendChild(decor('bookend', 'right'));
-    if (rowNum === 3) row.appendChild(decor('bookend', 'right'));
+    if (rowNum === 2 || (rowNum === last && rowNum !== 0)) row.appendChild(decor('bookend', 'right'));
 
     const board = document.createElement('div');
     board.className = 'board';
     shelf.append(row, board);
     shelves.appendChild(shelf);
-  });
+   });
+   indexGrid(keep);
+   fitSpines();
+  }
+
+  function indexGrid(keepI) {
+    grid = Array.prototype.map.call(document.querySelectorAll('.row'),
+      row => Array.prototype.slice.call(row.querySelectorAll('.book'))).filter(r => r.length);
+    order = [];
+    grid.forEach((row, r) => row.forEach((el, c) => { el.dataset.r = r; el.dataset.c = c; order.push(el); }));
+    selRow = selCol = -1;
+    if (keepI != null) {
+      const el = order.find(e => e.dataset.i === keepI);
+      if (el) { selRow = +el.dataset.r; selCol = +el.dataset.c; el.classList.add('selected'); }
+    }
+  }
 
   function spine(book, l, i) {
     const el = document.createElement('div');
@@ -539,7 +583,7 @@
     el.style.setProperty('--fs', Math.max(9, Math.min(14, l.width * 0.42)) + 'px');
 
     const top = document.createElement('div'); top.className = 'band';
-    const t = document.createElement('div'); t.className = 'title'; t.textContent = shortTitle(book.title);
+    const t = document.createElement('div'); t.className = 'title'; t.textContent = spineTitle(book.title);
     const a = document.createElement('div'); a.className = 'author'; a.textContent = lastName(book.author);
     const bottom = document.createElement('div'); bottom.className = 'band bottom';
     el.append(top, t);
@@ -565,11 +609,16 @@
       if (natural > room + 0.05) a.style.display = 'none';
     });
   }
-  fitSpines();
   let fitTimer;
   window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitSpines, 150); });
   if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitSpines, 150); });
 
+  // Like a real spine: no series tag and no subtitle. The cover view shows it all.
+  function spineTitle(title) {
+    const t = shortTitle(title);
+    const main = t.split(/:\s/)[0].trim();
+    return main.length >= 3 ? main : t;
+  }
   function shortTitle(title) {
     return (title || '').replace(/\s*\([^)]*#\s*[\d.]+[^)]*\)\s*$/, '');
   }
@@ -764,11 +813,6 @@
 
   // ── Remote control and keyboard ──
   // Arrows move a highlight from book to book, OK (Enter) opens it, Back closes.
-  const grid = Array.prototype.map.call(document.querySelectorAll('.row'),
-    row => Array.prototype.slice.call(row.querySelectorAll('.book'))).filter(r => r.length);
-  const order = [];  // every book element in reading order
-  grid.forEach((row, r) => row.forEach((el, c) => { el.dataset.r = r; el.dataset.c = c; order.push(el); }));
-  let selRow = -1, selCol = -1;
 
   const hint = document.getElementById('hint');
   const HINT_POINTER = hint.innerHTML;
@@ -859,9 +903,15 @@
     return null;
   }
 
+  let triedFullscreen = false;
   document.addEventListener('keydown', e => {
     const key = keyName(e);
     if (!key) return;
+    if (FIRE_TV && !triedFullscreen && params.get('fullscreen') !== '0' && !document.fullscreenElement) {
+      triedFullscreen = true;
+      const fs = document.documentElement.requestFullscreen;
+      if (fs) { try { const p = fs.call(document.documentElement); if (p && p.catch) p.catch(() => {}); } catch (err) { /* not allowed */ } }
+    }
     const open = overlay.classList.contains('open');
 
     if (open) {
@@ -910,17 +960,26 @@
     }
   });
 
+  fitScreen();
+  window.addEventListener('resize', fitScreen);
+  document.addEventListener('fullscreenchange', () => setTimeout(fitScreen, 50));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitScreen);
+    window.visualViewport.addEventListener('scroll', fitScreen);
+  }
+
   // Let the candle's warmth follow the candle.
-  const candle = document.querySelector('.candle .flame');
   const light = document.getElementById('candlelight');
   function placeLight() {
+    const candle = document.querySelector('.candle .flame'); // shelves can be rebuilt
     if (!candle) return;
     const r = candle.getBoundingClientRect();
     light.style.setProperty('--cx', (r.left + r.width / 2) + 'px');
     light.style.setProperty('--cy', (r.top + r.height / 2) + 'px');
   }
   room.addEventListener('scroll', placeLight, { passive: true });
-  window.addEventListener('resize', placeLight);
+  window.addEventListener('resize', () => setTimeout(placeLight, 60));
+  document.addEventListener('fullscreenchange', () => setTimeout(placeLight, 120));
   placeLight();
 })();
 </script>
