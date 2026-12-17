@@ -1002,7 +1002,10 @@
           <div class="textbox">
             <p>
               I've create a number of open source projects, listed below
-              <br/><br/><a href="https://github.com/btarbox/retrogames"> Retro Video Games </a>
+              <br/><br/><a href="https://github.com/btarbox/retrogames"> Code for some Claude created versions of retro games </a>
+
+              <img src="img/bookcase.png" height="300" width="385">
+              <br/><br/><a href="https://github.com/btarbox/bookshelf"> A wooden bookshelf for the books you read on a Kindle, hear on Audible, or bought years ago and lent to someone who never gave them back. Point a projector at a wall, light the (virtual) candle, and let visitors browse your library the way they used to.</a>
             </p>
               </div>
             <!-- </li> -->
