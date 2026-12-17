@@ -51,7 +51,7 @@
               <a
                 class="c-pointer"
                 :class="activeNav === '12' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '4')"
+                @click.prevent="() => (this.activeNav = '12')"
                 data-filter=".Certifications"
                 >Certifications</a
               >
@@ -62,6 +62,16 @@
                 @click.prevent="() => (this.activeNav = '5')"
                 data-filter=".Dolphins"
                 >Dolphins</a
+              >
+            </li>
+
+            <li>
+              <a
+                class="c-pointer"
+                :class="activeNav === '42' ? 'current' : ''"
+                @click.prevent="() => (this.activeNav = '42')"
+                data-filter=".OpenSourceProjects"
+                >OpenSourceProjects</a
               >
             </li>
 
@@ -230,6 +240,29 @@
                 <div class="mobile_title">
                   <h3>Dolphins</h3>
                   <span>Dolphins</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="OpenSourceProjects grid-item">
+              <div class="inner">
+                <div
+                  class="entry dizme_tm_portfolio_animation_wrap"
+                  data-title="Open Source Projects"
+                  data-category="OpenSourceProjects"
+                >
+                  <a
+                    class="portfolio_popup"
+                    href="#"
+                    @click.prevent="active = 42"
+                  >
+                    <img src="/img/thumbs/42-34.jpg" alt="" />
+                    <div class="main" data-img-url="img/portfolio/OriginalMusic/originalmusic-logo.png"></div>
+                  </a>
+                </div>
+                <div class="mobile_title">
+                  <h3>Open Source Projects</h3>
+                  <span>Music</span>
                 </div>
               </div>
             </li>
@@ -953,6 +986,33 @@
     </ModalBox>
   </div>
 
+  <!-- Open Source Projects -->
+  <div :class="`${active === 42 ? '' : 'hidden_content'}`">
+    <ModalBox :close="close">
+      <div class="popup_details">
+        <div class="top_image">
+          <img src="img/thumbs/4-2.jpg" alt="" />
+        </div>
+        <div class="portfolio_main_title">
+          <h3>Open Source Projects</h3>
+          <span><a href="#"></a></span>
+          <div></div>
+        </div>
+        <div class="main_details">
+          <div class="textbox">
+            <p>
+              I've create a number of open source projects, listed below
+            </p>
+              </div>
+            <!-- </li> -->
+          <!-- </ul> -->
+        </div>
+      </div>
+    </ModalBox>
+  </div>
+
+
+
 
   <!-- Music -->
   <div :class="`${active === 7 ? '' : 'hidden_content'}`">
@@ -1334,7 +1394,7 @@ Top Alexa skill builder Brian Tarbox's presentation outlined how skills that evo
         <br/>
         <br/>New England Java User's Group, January, 2016 "<i>AWS Overview With Selected Deep Dives</i>"
         <br/>
-        <br/>New England Java User's Group, October, 20http://localhost:8080/img/presentations/coolbeans.gif15 "<i>Running Cassandra in the Cloud</i>"
+        <br/>New England Java User's Group, October, 2015 http://localhost:8080/img/presentations/coolbeans.gif15 "<i>Running Cassandra in the Cloud</i>"
         <br/>
         <br/>Boston AWS Meetup, March 2014 <i>Using Spot Instances in Use Cases One Might Not Have Thought About</i>"
         <br/>
