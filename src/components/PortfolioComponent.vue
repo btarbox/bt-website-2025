@@ -1001,11 +1001,15 @@
         <div class="main_details">
           <div class="textbox">
             <p>
-              I've create a number of open source projects, listed below
-              <br/><br/><a href="https://github.com/btarbox/retrogames"> Code for some Claude created versions of retro games </a>
+              I've create a number of open source projects, listed below<br/>
+
+              <br/><br/><a href="https://github.com/btarbox/retrogames"> Code for some Claude created versions of retro games, including Space Invaders with the invaders being new AI Models, token fatique and only PTO powers you up.   And a version of the classic game Empire </a><br/><br/><br/><br/>
 
               <img src="img/bookcase.png" height="300" width="385">
               <br/><br/><a href="https://github.com/btarbox/bookshelf"> A wooden bookshelf for the books you read on a Kindle, hear on Audible, or bought years ago and lent to someone who never gave them back. Point a projector at a wall, light the (virtual) candle, and let visitors browse your library the way they used to.</a>
+
+              <br/><br/><a href="https://github.com/btarbox/cloudwatch_sonifier"> CloudTrail Sonifier polls AWS CloudTrail for API events and renders them as music. Events are grouped into one-second time buckets and played as chords, so you hear the density and character of your cloud activity at a glance. Busy seconds produce thick, rich chords. Quiet seconds produce thin, sustained tones. Errors cut through with dissonance. You develop an intuitive sense of "normal" and immediately notice when something sounds wrong. </a><br/><br/><br/><br/>
+
             </p>
               </div>
             <!-- </li> -->
