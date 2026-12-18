@@ -16,7 +16,7 @@
             </div>
             <div class="job">
               <p>
-                Experienced <span class="orangeText">Software Architect</span> and
+                Experienced <span class="orangeText">Software Developer</span> and
                 <span class="orangeText">AWS Expert</span>
               </p>
             </div>
@@ -71,46 +71,44 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
             </div>
           </div>
         </div>
-      </div>
-      <div class="dizme_tm_down">
-        <a class="anchor" href="#process" v-html="dark ? mouseDark : mouse">
-        </a>
-      </div>
-    </div>
 
-    <!-- Media row: movie and image side by side -->
-    <div class="hero_media" :class="{ dark: dark }">
-      <div class="container">
-        <div class="hero_media_row">
-          <div class="hero_media_item">
-            <div class="hero_media_frame">
-              <video
-                v-if="mediaVideo"
-                :src="mediaVideo"
-                :poster="mediaVideoPoster || null"
-                controls
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="auto"
-              ></video>
-              <div v-else class="hero_media_placeholder">
-                <span class="hero_media_icon">&#9654;</span>
-                <span>Movie placeholder</span>
+        <!-- Media row: movie and image side by side, inside the hero -->
+        <div class="hero_media" :class="{ dark: dark }">
+          <div class="hero_media_row">
+            <div class="hero_media_item">
+              <div class="hero_media_frame">
+                <video
+                  v-if="mediaVideo"
+                  :src="mediaVideo"
+                  :poster="mediaVideoPoster || null"
+                  controls
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+                <div v-else class="hero_media_placeholder">
+                  <span class="hero_media_icon">&#9654;</span>
+                  <span>Movie placeholder</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="hero_media_item">
-            <div class="hero_media_frame">
-              <img v-if="mediaImage" :src="mediaImage" :alt="mediaImageAlt" />
-              <div v-else class="hero_media_placeholder">
-                <span class="hero_media_icon">&#9635;</span>
-                <span>Image placeholder</span>
+            <div class="hero_media_item">
+              <div class="hero_media_frame">
+                <img v-if="mediaImage" :src="mediaImage" :alt="mediaImageAlt" />
+                <div v-else class="hero_media_placeholder">
+                  <span class="hero_media_icon">&#9635;</span>
+                  <span>Image placeholder</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+      <div class="dizme_tm_down">
+        <a class="anchor" href="#process" v-html="dark ? mouseDark : mouse">
+        </a>
       </div>
     </div>
   </div>
@@ -126,9 +124,9 @@ export default {
       AlexaChampion: '/img/badges/AlexaChampions.png',
       // Set these to real paths (e.g. '/video/intro.mp4', '/img/media/photo.jpg')
       // and the placeholders are swapped for the actual media.
-      mediaVideo: 'img/briantarbox.mp4',
+      mediaVideo: '/img/briantarbox.mp4',
       mediaVideoPoster: '',
-      mediaImage: 'img/HeroSphere.jpg',
+      mediaImage: '/img/HeroSphere.jpg',
       mediaImageAlt: '',
     };
   },
@@ -139,9 +137,22 @@ export default {
 </script>
 
 <style scoped>
+/* Let the hero grow to fit its content instead of a fixed 100vh,
+   so the media row sits on the first screen instead of below it. */
+.dizme_tm_hero {
+  height: auto;
+  min-height: 100vh;
+}
+.dizme_tm_hero .content {
+  height: auto;
+  padding-top: 130px; /* clears the fixed header; adjust if needed */
+}
+
 .hero_media {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  padding: 60px 0;
+  padding: 30px 0 90px; /* bottom room for the scroll-mouse icon */
 }
 .hero_media_row {
   display: flex;
