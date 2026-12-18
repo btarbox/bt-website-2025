@@ -51,7 +51,21 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
             <div class="image">
               <!-- <img src="/img/slider/avatar.png" alt="" width="390px"
                 height="390px" /> -->
+              <!-- Rotating-head movie in place of the profile photo.
+                   Falls back to the photo if no video path is set. -->
+              <video
+                v-if="mediaVideo"
+                class="profilePictureHero heroVideo"
+                :src="mediaVideo"
+                :poster="mediaVideoPoster || '/img/slider/profile.png'"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
               <img
+                v-else
                 class="profilePictureHero"
                 src="/img/slider/profile.png"
                 alt=""
@@ -72,28 +86,10 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
           </div>
         </div>
 
-        <!-- Media row: movie and image side by side, inside the hero -->
+        <!-- Media row: the movie now lives in the avatar spot above,
+             so this row shows just the image. -->
         <div class="hero_media" :class="{ dark: dark }">
           <div class="hero_media_row">
-            <div class="hero_media_item">
-              <div class="hero_media_frame">
-                <video
-                  v-if="mediaVideo"
-                  :src="mediaVideo"
-                  :poster="mediaVideoPoster || null"
-                  controls
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="auto"
-                ></video>
-                <div v-else class="hero_media_placeholder">
-                  <span class="hero_media_icon">&#9654;</span>
-                  <span>Movie placeholder</span>
-                </div>
-              </div>
-            </div>
             <div class="hero_media_item">
               <div class="hero_media_frame">
                 <img v-if="mediaImage" :src="mediaImage" :alt="mediaImageAlt" />
@@ -154,12 +150,28 @@ export default {
   width: 100%;
   padding: 30px 0 90px; /* bottom room for the scroll-mouse icon */
 }
+/* Movie in the avatar spot, with the badges floating above it */
+.avatar .image {
+  position: relative;
+}
+.avatar .image .heroVideo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.avatar .image .skills {
+  z-index: 3;
+}
+
 .hero_media_row {
   display: flex;
+  justify-content: center;
   gap: 30px;
 }
 .hero_media_item {
-  flex: 1 1 0;
+  flex: 0 1 50%;
   min-width: 0;
 }
 .hero_media_frame {
