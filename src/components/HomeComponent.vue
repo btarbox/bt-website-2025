@@ -51,9 +51,9 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
             <div class="image">
               <!-- <img src="/img/slider/avatar.png" alt="" width="390px"
                 height="390px" /> -->
-              <img 
+              <img
                 class="profilePictureHero"
-                src="/img/slider/profile.png" 
+                src="/img/slider/profile.png"
                 alt=""
               />
               <img
@@ -62,11 +62,11 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
               <img
                 class="skills illustrator anim_moveBottom"
                 src='/img/badges/AlexaChampions.png' alt=""/>
-              <img 
-                class="skills photoshop anim_moveBottom" 
+              <img
+                class="skills photoshop anim_moveBottom"
                 src='/img/badges/AWSHeroes.png'/>
-              <img 
-                class="skills figma anim_moveBottom" 
+              <img
+                class="skills figma anim_moveBottom"
                 src='/img/badges/ClaudeArchEarlyAdopter.jpg'/>
             </div>
           </div>
@@ -77,6 +77,42 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
         </a>
       </div>
     </div>
+
+    <!-- Media row: movie and image side by side -->
+    <div class="hero_media" :class="{ dark: dark }">
+      <div class="container">
+        <div class="hero_media_row">
+          <div class="hero_media_item">
+            <div class="hero_media_frame">
+              <video
+                v-if="mediaVideo"
+                :src="mediaVideo"
+                :poster="mediaVideoPoster || null"
+                controls
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <div v-else class="hero_media_placeholder">
+                <span class="hero_media_icon">&#9654;</span>
+                <span>Movie placeholder</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero_media_item">
+            <div class="hero_media_frame">
+              <img v-if="mediaImage" :src="mediaImage" :alt="mediaImageAlt" />
+              <div v-else class="hero_media_placeholder">
+                <span class="hero_media_icon">&#9635;</span>
+                <span>Image placeholder</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -85,9 +121,15 @@ import { figma, mouse, mouseDark, ps } from "../svg";
 export default {
   name: "HomeComponent",
   data() {
-    return { 
+    return {
       ps, figma, mouse, mouseDark,
       AlexaChampion: '/img/badges/AlexaChampions.png',
+      // Set these to real paths (e.g. '/video/intro.mp4', '/img/media/photo.jpg')
+      // and the placeholders are swapped for the actual media.
+      mediaVideo: '/img/briantarbox.mp4',
+      mediaVideoPoster: '',
+      mediaImage: '/img/HeroSphere.jpg',
+      mediaImageAlt: '',
     };
   },
   props: {
@@ -95,3 +137,62 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.hero_media {
+  width: 100%;
+  padding: 60px 0;
+}
+.hero_media_row {
+  display: flex;
+  gap: 30px;
+}
+.hero_media_item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.hero_media_frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+.hero_media.dark .hero_media_frame {
+  background: #2a2a2a;
+}
+.hero_media_frame video,
+.hero_media_frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero_media_placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed #c4c4c4;
+  border-radius: 10px;
+  color: #888;
+  font-size: 16px;
+}
+.hero_media.dark .hero_media_placeholder {
+  border-color: #555;
+  color: #aaa;
+}
+.hero_media_icon {
+  font-size: 40px;
+  line-height: 1;
+}
+@media (max-width: 768px) {
+  .hero_media_row {
+    flex-direction: column;
+  }
+}
+</style>
