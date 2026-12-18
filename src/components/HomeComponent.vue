@@ -91,7 +91,7 @@ Software development has been my craft for four decades. Ten years ago, AWS beca
         <div class="hero_media" :class="{ dark: dark }">
           <div class="hero_media_row">
             <div class="hero_media_item">
-              <div class="hero_media_frame">
+              <div class="hero_media_frame" :class="{ 'is-image': mediaImage }">
                 <img v-if="mediaImage" :src="mediaImage" :alt="mediaImageAlt" />
                 <div v-else class="hero_media_placeholder">
                   <span class="hero_media_icon">&#9635;</span>
@@ -141,7 +141,7 @@ export default {
 }
 .dizme_tm_hero .content {
   height: auto;
-  padding-top: 190px; /* clears the fixed header; adjust if needed */
+  padding-top: 130px; /* clears the fixed header; adjust if needed */
 }
 
 .hero_media {
@@ -201,6 +201,13 @@ export default {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+/* Show the whole image, uncropped, at its natural shape */
+.hero_media_frame.is-image {
+  aspect-ratio: auto;
+}
+.hero_media_frame.is-image img {
+  height: auto;
 }
 .hero_media_placeholder {
   width: 100%;
