@@ -141,7 +141,7 @@ export default {
 }
 .dizme_tm_hero .content {
   height: auto;
-  padding-top: 130px; /* clears the fixed header; adjust if needed */
+  padding-top: 190px; /* clears the fixed header; adjust if needed */
 }
 
 .hero_media {
