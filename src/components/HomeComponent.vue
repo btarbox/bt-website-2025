@@ -160,9 +160,19 @@ export default {
   display: block;
   width: 100%;
   height: auto;
+  max-height: none;
+  /* If anything crops the video, keep the top (the face) in view */
+  object-fit: cover;
+  object-position: center top;
 }
 .avatar .image .skills {
   z-index: 3;
+}
+/* Claude Architect badge: raise it so it no longer hangs below the movie.
+   Bigger number = higher. */
+.avatar .image .skills.figma {
+  top: auto;
+  bottom: 20px;
 }
 
 .hero_media_row {
