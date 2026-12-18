@@ -1011,9 +1011,9 @@
               <br/><br/><a href="https://github.com/btarbox/bookshelf"> A wooden bookshelf for the books you read on a Kindle, hear on Audible, or bought years ago and lent to someone who never gave them back. Point a projector at a wall, light the (virtual) candle, and let visitors browse your library the way they used to.</a>
 
               <br/>
-              <br/>
+              <br/><br/><br/>
               <img src="img/CloudTrail_Sonifier.png" height="300" width="385">
-              <br/><a href="https://github.com/btarbox/cloudwatch_sonifier"> CloudTrail Sonifier  </a><br/><br/><br/><br/>
+              <br/><a href="https://github.com/btarbox/cloudwatch_sonifier"> CloudTrail Sonifier  </a><br/><br/>
               CloudTrail Sonifier polls AWS CloudTrail for API events and renders them as music. Events are grouped into one-second time buckets and played as chords, so you hear the density and character of your cloud activity at a glance. Busy seconds produce thick, rich chords. Quiet seconds produce thin, sustained tones. Errors cut through with dissonance. You develop an intuitive sense of "normal" and immediately notice when something sounds wrong.
 
             </p>
