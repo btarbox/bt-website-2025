@@ -126,9 +126,9 @@ export default {
       AlexaChampion: '/img/badges/AlexaChampions.png',
       // Set these to real paths (e.g. '/video/intro.mp4', '/img/media/photo.jpg')
       // and the placeholders are swapped for the actual media.
-      mediaVideo: '/img/briantarbox.mp4',
+      mediaVideo: 'img/briantarbox.mp4',
       mediaVideoPoster: '',
-      mediaImage: '/img/HeroSphere.jpg',
+      mediaImage: 'img/HeroSphere.jpg',
       mediaImageAlt: '',
     };
   },
