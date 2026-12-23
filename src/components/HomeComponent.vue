@@ -16,7 +16,7 @@
             </div>
             <div class="job">
               <p>
-                Experienced <span class="orangeText">Software Developer</span> and
+                Experienced <span class="orangeText">Innovation Architect</span> and
                 <span class="orangeText">AWS Expert</span>
               </p>
             </div>
