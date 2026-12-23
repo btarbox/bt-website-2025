@@ -1255,6 +1255,7 @@ arbitrary and appropriate and much too complex for the humans.<br><br>
         <div class="main_details">
           <div class="portfolio_main_title" style="background-image: linear-gradient(to bottom right, white, grey)">
 
+        <img src="img/presentations/BostonAIcommunity.JPG" height="300" width="355"/><br>
         <img src="img/presentations/NY_Summit_Speaker.jpg" height="300" width="355"/><br>
         <a href="https://www.youtube.com/watch?v=XuiX-IprZ-8">AWS New York Summit Keynote Recap</a><br><br>
         <br><br>We had a packed house for our summit talk on AgentCore, and we got the top CSAT score<br>
