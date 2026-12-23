@@ -1256,11 +1256,14 @@ arbitrary and appropriate and much too complex for the humans.<br><br>
           <div class="portfolio_main_title" style="background-image: linear-gradient(to bottom right, white, grey)">
 
         <img src="img/BostonAIcommunity.JPG" height="300" width="355"/><br>
+        "The Compiler Never Had a Theory of Mind: A Field Guide to Prompting and Orchestrating AI Agents."
+        <br><br>
         <img src="img/presentations/NY_Summit_Speaker.jpg" height="300" width="355"/><br>
         <a href="https://www.youtube.com/watch?v=XuiX-IprZ-8">AWS New York Summit Keynote Recap</a><br><br>
-        <br><br>We had a packed house for our summit talk on AgentCore, and we got the top CSAT score<br>
+        <br>We had a packed house for our summit talk on AgentCore, and we got the top CSAT score<br>
         <img src="img/presentations/NYSummit_talk1.jpg" height="200" width="300" style="margin: 20px;">
         <img src="img/presentations/NYSummit_talk2.jpg" height="200" width="300" style="margin: 20px;">
+        <br><br>
         <br><br>
 
         <img src="img/presentations/reinvent2025/reinvent.png" height="300" width="400" style="margin: 20px;">
