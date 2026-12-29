@@ -967,6 +967,12 @@
                 <img src="img/certifications/GenAiProCert.png" height="400" width="385">
                 <img src="img/certifications/aws-certified-solutions-architect-professional.png" height="300" width="385">
                 <img src="img/certifications/aws-certified-devops-engineer-professional.png" height="300" width="385">
+
+                <img src="img/certifications/claude-certified-developer-professional.png" height="300" width="385">
+                <img src="img/certifications/claude-certified-developer-foundations.png" height="300" width="385">
+                <img src="img/certifications/claude-certified-associate-foundations.png" height="300" width="385">
+                <img src="img/certifications/claude-certified-architect-professional.png" height="300" width="385">
+                <img src="img/certifications/claude-certified-architect-foundations.png" height="300" width="385">
                 <img src="img/certifications/aws-certified-alexa-skill-builder-specialty.png" height="300" width="385">
                 <img src="img/certifications/aws-certified-database-specialty.png" height="300" width="385"><br>
                 <img src="img/certifications/aws-certified-developer-associate.png" height="300" width="385">
