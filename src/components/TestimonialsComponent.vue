@@ -69,7 +69,7 @@ If you have the opportunity to work with Brian, learn from him, collaborate on a
                   <div class="image">
                     <img
                       class="main"
-                      src="/img/testimonials/ChiragOswal.png"
+                      src="/img/testimonials/Dianna.jpeg"
                     />
                   </div>
                   <div class="detail">
