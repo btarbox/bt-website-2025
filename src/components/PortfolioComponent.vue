@@ -1048,7 +1048,6 @@ arbitrary and appropriate and much too complex for the humans.<br><br>
             </p>
                 <img src="img/partner/Caylent_2026_Partner_awards.png" height="600" width="675" style="margin: 20px;">
             <p>
-            <p>
               Here are the AWS Partner of the Year Awards Caylent received in 2025.
             </p>
                 <img src="img/partner/29.png" height="200" width="225" style="margin: 20px;">
