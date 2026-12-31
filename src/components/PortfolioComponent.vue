@@ -1043,10 +1043,14 @@ arbitrary and appropriate and much too complex for the humans.<br><br>
         </div>
         <div class="main_details">
           <div class="portfolio_main_title" style="background-image: linear-gradient(to bottom right, white, grey)">
+            <br>
+            <br>
             <p>
               In 2026 Caylent won five AWS Partner of the Year Awards5.
             </p>
-                <img src="img/partner/Caylent_2026_Partner_awards.png" height="600" width="675" style="margin: 20px;">
+                <img src="img/partner/Caylent_2026_Partner_awards.png" height="600" width="700" style="margin: 20px;">
+            <br>
+            <br>
             <p>
               Here are the AWS Partner of the Year Awards Caylent received in 2025.
             </p>
