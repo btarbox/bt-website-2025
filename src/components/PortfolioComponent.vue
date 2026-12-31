@@ -1044,11 +1044,14 @@ arbitrary and appropriate and much too complex for the humans.<br><br>
         <div class="main_details">
           <div class="portfolio_main_title" style="background-image: linear-gradient(to bottom right, white, grey)">
             <p>
-              Here are the AWS Partner of the Year Awards Caylent received last year.
+              In 2026 Caylent won five AWS Partner of the Year Awards5.
+            </p>
+                <img src="img/partner/Caylent_2026_Partner_awards.png" height="600" width="675" style="margin: 20px;">
+            <p>
+            <p>
+              Here are the AWS Partner of the Year Awards Caylent received in 2025.
             </p>
                 <img src="img/partner/29.png" height="200" width="225" style="margin: 20px;">
-                <img src="img/partner/30.png" height="200" width="225" style="margin: 20px;">
-                <img src="img/partner/31.png" height="200" width="225" style="margin: 20px;">
             <p>
               I lead Caylent's Partner Service Certification and Service Delivery Program team. These are the Partner Certifications I've helped Caylent acheive.
             </p>
