@@ -11,118 +11,22 @@
         </div>
         <div class="portfolio_filter">
           <ul>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '1' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '1')"
-                data-filter="*"
-                >All</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '2' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '2')"
-                data-filter=".alexa"
-                >Alexa Skills</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '3' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '3')"
-                data-filter=".awards"
-                >Awards</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '4' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '4')"
-                data-filter=".BAWSton"
-                >BAWSton User Group</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '12' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '12')"
-                data-filter=".Certifications"
-                >Certifications</a
-              >
-            </li>            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '5' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '5')"
-                data-filter=".Dolphins"
-                >Dolphins</a
-              >
-            </li>
+            <li><a class="c-pointer" :class="{ current: active === 0 }" @click.prevent="active = 0">All</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 2 }" @click.prevent="active = 2">Alexa Skills</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 3 }" @click.prevent="active = 3">Awards</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 4 }" @click.prevent="active = 4">BAWSton User Group</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 12 }" @click.prevent="active = 12">Certifications</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 5 }" @click.prevent="active = 5">Dolphins</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 42 }" @click.prevent="active = 42">Open Source Projects</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 7 }" @click.prevent="active = 7">Original Music</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 11 }" @click.prevent="active = 11">Partner</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 8 }" @click.prevent="active = 8">Patents</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 9 }" @click.prevent="active = 9">Presentations</a></li>
+            <li><a class="c-pointer" :class="{ current: active === 10 }" @click.prevent="active = 10">Publications</a></li>
 
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '42' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '42')"
-                data-filter=".OpenSourceProjects"
-                >OpenSourceProjects</a
-              >
-            </li>
-
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '7' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '7')"
-                data-filter=".OriginalMusic"
-                >Original Music</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '11' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '11')"
-                data-filter=".Partner"
-                >Partner</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '8' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '8')"
-                data-filter=".Patents"
-                >Patents</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '9' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '9')"
-                data-filter=".Presentations"
-                >Presentations</a
-              >
-            </li>
-            <li>
-              <a
-                class="c-pointer"
-                :class="activeNav === '10' ? 'current' : ''"
-                @click.prevent="() => (this.activeNav = '10')"
-                data-filter=".Publications"
-                >Publications</a
-              >
-            </li>
-
-            
           </ul>
+
+
         </div>
         <div class="dizme_tm_portfolio_titles"></div>
         <div class="portfolio_list wow fadeInUp" data-wow-duration="1s">
@@ -1057,7 +961,7 @@
               I play a variety of native style flutes, here is some of my music
             </p>
         <br/><br/><a href="didjeridoo1.mp3"> Didgeridoo </a>
-        <br/><br/><a href="stellasMarch.mp3"> Stella's Wedding March </a> -->
+        <br/><br/><a href="stellasMarch.mp3"> Stella's Wedding March </a> 
         <br/><br/><a href="http://soundcloud.com/brian-tarbox"> Collection of songs on SoundCloud.com </a>
 <br/><br/> Drone Flute  <audio controls>  <source src="drone2WithEcho.mp3" type="audio/mpeg">  Your browser does not support the audio tag.</audio>
 <br/><br/> Stella March  <audio controls>  <source src="stellasMarch.mp3" type="audio/mpeg">  Your browser does not support the audio tag.</audio>
@@ -1418,7 +1322,7 @@ Top Alexa skill builder Brian Tarbox's presentation outlined how skills that evo
         <br/>
         <br/>New England Java User's Group, January, 2016 "<i>AWS Overview With Selected Deep Dives</i>"
         <br/>
-        <br/>New England Java User's Group, October, 2015 http://localhost:8080/img/presentations/coolbeans.gif15 "<i>Running Cassandra in the Cloud</i>"
+        <br/>New England Java User's Group, October, 2015 "<i>Running Cassandra in the Cloud</i>"
         <br/>
         <br/>Boston AWS Meetup, March 2014 <i>Using Spot Instances in Use Cases One Might Not Have Thought About</i>"
         <br/>
@@ -1654,7 +1558,7 @@ JavaOne 2009, Programming Music for Fun and Productivity; a talk about convertin
           <a href="http://pragprog.com/magazines/2012-12/agile-in-the-small"><br />December 2012, <em>Agile in the Small</em></a><br />
           <a href="http://pragprog.com/magazines/2012-06/retrospective-velocity"><br />March 2012, <em>Retrospective Velocity</em></a><br />
           <a href="http://pragprog.com/magazines/2012-03/comparing-java-and-scalas-expressiveness"><br />March 2012, <em>Comparing Scala and Java's Expressiveness</em></a><br />
-          <a href="http://pragprog.com/magazines/2011-<br />12/justintime-logging"><br />December 2011, <em>A new approach to logging</em></a><br />
+          <a href="http://pragprog.com/magazines/2011-12/justintime-logging"><br />December 2011, <em>A new approach to logging</em></a><br />
           <a href="http://pragprog.com/magazines/2011-11/root-cause-analysis-from-long-ago" rel="nofollow"><br />November 2011, <em>The long history of root cause analysis</em></a><br /><br />
           <a href="http://pragprog.com/magazines/2011-09/scala-traits">Sept 2011 <em>Scala Traits For The Java Programmer</em></a><br /><br />
           <a href="http://pragprog.com/magazines/2011-08/code-as-dialog">August 2011 <em>Code As Dialog</em> </a><br/><br>
@@ -1677,7 +1581,7 @@ JavaOne 2009, Programming Music for Fun and Productivity; a talk about convertin
           <a href="http://media.pragprog.com/titles/btlang/prolog.pdf">June 2010 <em>Interviewed as Prolog SME</em> </a><br /><br />
 
           <h3>IEEE</h3>
-          <a href="http://https://ieeexplore.ieee.org/document/196141/authors#authors">March 1988 <em>User Modeling at a Dolphin Language Laboratory</em> </a><br /><br />
+          <a href="https://ieeexplore.ieee.org/document/196141/authors#authors">March 1988 <em>User Modeling at a Dolphin Language Laboratory</em> </a><br /><br />
 
 <br/>
 I am also one of the co-authors of the New England Java Group's 2002 book: <em>"Coding Standards for Java"</em>
